@@ -1,0 +1,61 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lalampah-app-dev
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    environment:
+      APP_NAME: Lalampah
+      APP_ENV: local
+      APP_KEY: base64:+rl6q6shisWLyuSlm/WmZ3yiaQPvChgMD7fnqwREcZM=
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8000
+      DB_CONNECTION: pgsql
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DATABASE: lalampah_db
+      DB_USERNAME: lalampah
+      DB_PASSWORD: lalampah_secret
+      RUN_SEEDERS: "true"
+    volumes:
+      - ./:/var/www/html
+      - /var/www/html/node_modules
+      - /var/www/html/vendor
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - lalampah-network
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: lalampah-postgres-dev
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: lalampah_db
+      POSTGRES_USER: lalampah
+      POSTGRES_PASSWORD: lalampah_secret
+    volumes:
+      - lalampah_pgdata_dev:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lalampah -d lalampah_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    networks:
+      - lalampah-network
+
+networks:
+  lalampah-network:
+    driver: bridge
+
+volumes:
+  lalampah_pgdata_dev:
+    driver: local
+

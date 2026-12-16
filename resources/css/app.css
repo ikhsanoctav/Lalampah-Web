@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Lalampah Responsive Sidebar Layout Styles */
+@media (min-width: 768px) {
+    aside.lalampah-sidebar-desktop {
+        position: relative !important;
+        transform: none !important;
+        flex-shrink: 0 !important;
+        height: 100% !important;
+    }
+    aside.lalampah-sidebar-desktop.is-collapsed {
+        width: 80px !important;
+        min-width: 80px !important;
+        max-width: 80px !important;
+    }
+    aside.lalampah-sidebar-desktop.is-expanded {
+        width: 288px !important;
+        min-width: 288px !important;
+        max-width: 288px !important;
+    }
+}
+
+/* Smooth real-time GPS glide movement for Leaflet custom bus markers */
+.custom-bus-marker {
+    transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1) !important;
+}

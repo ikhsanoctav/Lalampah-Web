@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" fill="none">
+    <!-- Motif Batik Mega Mendung Jawa Barat (Cirebon / Parahyangan) Asli & Presisi -->
+    <!-- Klaster Utama Awan Kanan -->
+    <!-- Layer 1: Luar -->
+    <path fill="#FFFFFF" fill-opacity="0.12" d="M15,65 C18,50 32,40 48,42 C58,32 74,28 88,34 C100,24 122,22 136,32 C152,24 175,28 185,42 C196,52 200,66 195,78 C185,98 156,105 132,100 C118,106 95,106 82,98 C68,104 46,102 34,92 C20,88 12,78 15,65 Z"/>
+    
+    <!-- Layer 2: Menengah Luar (Bertingkat & Meruncing) -->
+    <path fill="#FFFFFF" fill-opacity="0.18" d="M30,65 C34,54 44,47 55,48 C64,41 76,38 86,43 C96,35 112,34 123,41 C135,35 152,38 160,48 C168,55 171,65 167,73 C160,87 138,92 120,88 C110,93 92,93 82,87 C71,92 54,90 45,83 C35,80 28,73 30,65 Z"/>
+    
+    <!-- Layer 3: Menengah Dalam -->
+    <path fill="#FFFFFF" fill-opacity="0.25" d="M46,65 C49,57 56,52 64,53 C71,48 80,46 87,50 C94,44 106,44 114,49 C122,45 134,47 140,54 C145,59 147,66 144,71 C139,80 123,84 110,81 C102,84 89,84 81,80 C73,83 60,82 54,77 C48,74 44,70 46,65 Z"/>
+    
+    <!-- Layer 4: Inti Awan (Paling Tajam) -->
+    <path fill="#FFFFFF" fill-opacity="0.38" d="M62,65 C64,60 68,57 73,57 C78,54 84,53 88,56 C93,52 100,52 105,55 C110,52 118,54 122,58 C125,62 126,67 124,70 C121,75 110,78 101,76 C96,78 88,78 83,75 C77,77 69,76 65,73 C62,71 60,68 62,65 Z"/>
+
+    <!-- Ekor Lancip Khas Megamendung Menghadap Kanan (Ujung Cirebon) -->
+    <path fill="#FFFFFF" fill-opacity="0.32" d="M165,55 C175,54 186,58 198,62 C188,67 178,69 168,68 C173,64 172,59 165,55 Z"/>
+    <path fill="#FFFFFF" fill-opacity="0.22" d="M145,70 C155,70 166,74 176,78 C166,82 156,82 146,80 C150,77 149,73 145,70 Z"/>
+
+    <!-- Awan Pendamping Kiri Bawah (Harmonisasi Tradisional) -->
+    <path fill="#FFFFFF" fill-opacity="0.16" d="M0,20 C8,12 18,10 26,14 C34,8 46,9 52,16 C60,12 70,14 74,22 C78,28 76,34 70,38 C62,44 48,44 40,40 C32,44 20,42 14,36 C6,34 0,28 0,20 Z"/>
+    <path fill="#FFFFFF" fill-opacity="0.26" d="M6,21 C11,16 18,15 23,18 C28,14 36,15 40,19 C45,17 52,18 55,23 C57,27 55,30 51,33 C45,37 36,37 30,34 C24,37 16,36 12,32 C7,31 4,26 6,21 Z"/>
+</svg>
