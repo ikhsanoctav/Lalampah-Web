@@ -22,6 +22,19 @@
 
 ---
 
+## 📖 Apa itu LALAMPAH?
+
+**LALAMPAH** (*Layanan Lacak Mobilitas Pangangkutan Harian*) — yang juga terinspirasi dari kata bahasa Sunda *"lalampah"* (perjalanan/bepergian) — adalah ekosistem platform transportasi publik cerdas (*smart mobility*) yang dirancang untuk layanan angkutan umum perkotaan Kota Bandung dan Bandung Raya, mencakup **Trans Metro Bandung (TMB)**, **Trans Metro Pasundan (TMP)**, dan **Perum DAMRI**.
+
+Platform ini hadir untuk menjawab tantangan utama pengguna maupun pengelola transportasi publik di lapangan: mulai dari ketidakpastian posisi dan waktu kedatangan bus di halte, kemudahan transaksi non-tunai di dalam armada, hingga kebutuhan pemantauan operasional armada secara real-time oleh Dinas Perhubungan (Dishub), operator, petugas halte, dan pengemudi.
+
+Dalam satu ekosistem terintegrasi, **LALAMPAH** menghubungkan tiga bagian utama:
+- **Pusat Kendali & Portal Web (`Lalampah-Web`):** Menyediakan peta pemantauan telemetri GPS secara langsung, manajemen koridor dan titik halte berbasis GIS, dashboard khusus untuk 5 peran pengguna, serta REST API sebagai penghubung seluruh layanan.
+- **Aplikasi Penumpang (`LalampahApps`):** Memudahkan warga memantau pergerakan bus terdekat di peta, mencari rute antar-halte, membayar ongkos via QRIS onboard, dan menyimpan tiket digital aktif (termasuk integrasi transit bebas biaya 2 jam).
+- **Layar Kabin Bus (`LalampahUI`):** Head Unit di dalam bus yang menampilkan QRIS pembayaran dinamis, informasi halte berikutnya beserta jarak dan estimasi waktu tiba, serta pengumuman suara otomatis di kabin.
+
+---
+
 ## 🔗 Ekosistem Lalampah
 
 | Komponen | Peran dalam Ekosistem | Repositori |
