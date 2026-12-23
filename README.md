@@ -9,7 +9,7 @@
 Sistem ini dibangun menggunakan **Laravel 13**, **Inertia.js + React**, **Tailwind CSS**, **Leaflet GIS Real-Time**, **PostgreSQL**, dan **Laravel Sanctum** untuk mendukung operasional 5 peran pengguna (*multi-role RBAC*) sekaligus sinkronisasi langsung dengan aplikasi Android & Head Unit Kabin Bus.
 
 > [!NOTE]
-> **Status Prototipe:** Sistem ini masih merupakan prototipe. Jika Anda tertarik untuk pengembangan lebih lanjut, kolaborasi, atau implementasi, silakan hubungi melalui Instagram [@ikhsanoctav](https://instagram.com/ikhsanoctav).
+> **Status Prototipe:** Sistem ini masih bersifat prototipe karena masih memerlukan pengembangan lanjutan serta penyesuaian teknis dan operasional agar selaras dengan kondisi terkini di lapangan (seperti integrasi perangkat keras armada/head unit, validasi data koridor dan titik halte secara langsung, serta integrasi sistem pembayaran dan kebijakan operasional mitra terkait). Jika Anda tertarik untuk pengembangan lebih lanjut, kolaborasi, atau implementasi, silakan hubungi melalui Instagram [@ikhsanoctav](https://instagram.com/ikhsanoctav).
 
 ---
 
