@@ -2,11 +2,20 @@
   <img src="public/images/logo_lalampah_horizontal.png" alt="Logo Lalampah" width="520" />
 </p>
 
-# 🚌 LALAMPAH — Sistem Manajemen & Layanan Mobilitas Transit Terpadu Kota Bandung
+<h1 align="center">LALAMPAH — Web Portal, Dashboard Operasional & REST API</h1>
 
-**LALAMPAH** (*Layanan Lacak Mobilitas Pangangkutan Harian*) adalah platform web & API backend terpadu untuk manajemen operasional angkutan perkotaan Kota Bandung dan Bandung Raya (**Trans Metro Bandung / TMB**, **Trans Metro Pasundan / TMP**, dan **Perum DAMRI**).
+<p align="center">
+  <strong>Layanan Lacak Mobilitas Pangangkutan Harian</strong><br/>
+  Platform terpadu manajemen operasional & layanan penumpang angkutan perkotaan Kota Bandung dan Bandung Raya (<strong>Trans Metro Bandung / TMB</strong>, <strong>Trans Metro Pasundan / TMP</strong>, dan <strong>Perum DAMRI</strong>).
+</p>
 
-Sistem ini dibangun menggunakan **Laravel 13**, **Inertia.js + React**, **Tailwind CSS**, **Leaflet GIS Real-Time**, **PostgreSQL**, dan **Laravel Sanctum** untuk mendukung operasional 5 peran pengguna (*multi-role RBAC*) sekaligus sinkronisasi langsung dengan aplikasi Android & Head Unit Kabin Bus.
+<p align="center">
+  <img src="https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white" alt="Laravel 13" />
+  <img src="https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 18" />
+  <img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/Auth-Argon2id%20%2B%20Sanctum-1EA75A?style=flat-square" alt="Argon2id + Sanctum" />
+</p>
 
 > [!NOTE]
 > **Status Prototipe:** Sistem ini masih bersifat prototipe karena masih memerlukan pengembangan lanjutan serta penyesuaian teknis dan operasional agar selaras dengan kondisi terkini di lapangan (seperti integrasi perangkat keras armada/head unit, validasi data koridor dan titik halte secara langsung, serta integrasi sistem pembayaran dan kebijakan operasional mitra terkait). Jika Anda tertarik untuk pengembangan lebih lanjut, kolaborasi, atau implementasi, silakan hubungi melalui Instagram [@ikhsanoctav](https://instagram.com/ikhsanoctav).
@@ -15,9 +24,11 @@ Sistem ini dibangun menggunakan **Laravel 13**, **Inertia.js + React**, **Tailwi
 
 ## 🔗 Ekosistem Lalampah
 
-1. **[Lalampah-Web](https://github.com/ikhsanoctav/Lalampah-Web)** *(Repositori ini)* — Portal web publik, dashboard operasional multi-role (Superadmin Dishub, Operator Armada, Petugas Halte, Pengemudi, Penumpang), dan REST API backend (Laravel + React).
-2. **[LalampahApps](https://github.com/ikhsanoctav/LalampahApps)** — Aplikasi mobile Android untuk penumpang komuter.
-3. **[LalampahUI](https://github.com/ikhsanoctav/LalampahUI)** — Aplikasi Head Unit / Display Kabin Bus untuk QRIS dinamis, indikator halte berikutnya, dan pengumuman suara otomatis.
+| Komponen | Peran dalam Ekosistem | Repositori |
+| :--- | :--- | :--- |
+| **Lalampah-Web** *(Repo ini)* | Portal publik, dashboard multi-role (5 peran), peta GIS telemetri, & REST API backend | [ikhsanoctav/Lalampah-Web](https://github.com/ikhsanoctav/Lalampah-Web) |
+| **LalampahApps** | Aplikasi Android penumpang untuk tracking bus, scan QRIS onboard, & tiket digital | [ikhsanoctav/LalampahApps](https://github.com/ikhsanoctav/LalampahApps) |
+| **LalampahUI** | Aplikasi Head Unit / Display Kabin Bus untuk QRIS dinamis, info halte, & pengumuman suara | [ikhsanoctav/LalampahUI](https://github.com/ikhsanoctav/LalampahUI) |
 
 ---
 
