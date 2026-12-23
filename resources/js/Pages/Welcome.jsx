@@ -7,44 +7,44 @@ const SECTION_THEMES = {
     'cari-rute': {
         name: 'Cari Perjalanan',
         accentColor: '#0C4A9E',
-        activePill: 'bg-blue-100/90 text-[#0C4A9E] font-extrabold shadow-xs ring-1 ring-blue-300/80',
+        activePill: 'bg-[#E8F1FC] text-[#0C4A9E] font-extrabold shadow-xs ring-1 ring-[#0C4A9E]/30',
         accentBar: 'bg-[#0C4A9E]',
-        headerBg: 'bg-blue-50/30',
+        headerBg: 'bg-[#E8F1FC]/40',
     },
     'koridor': {
         name: 'Koridor & Jadwal',
-        accentColor: '#059669',
-        activePill: 'bg-emerald-100/90 text-emerald-800 font-extrabold shadow-xs ring-1 ring-emerald-300/80',
-        accentBar: 'bg-emerald-600',
-        headerBg: 'bg-emerald-50/30',
+        accentColor: '#1EA75A',
+        activePill: 'bg-[#E8F7EE] text-[#168346] font-extrabold shadow-xs ring-1 ring-[#1EA75A]/35',
+        accentBar: 'bg-[#1EA75A]',
+        headerBg: 'bg-[#E8F7EE]/40',
     },
     'peta': {
         name: 'Peta Transit',
-        accentColor: '#0284C7',
-        activePill: 'bg-sky-100/90 text-sky-800 font-extrabold shadow-xs ring-1 ring-sky-300/80',
-        accentBar: 'bg-sky-600',
-        headerBg: 'bg-sky-50/30',
+        accentColor: '#0C4A9E',
+        activePill: 'bg-[#E8F1FC] text-[#093570] font-extrabold shadow-xs ring-1 ring-[#0C4A9E]/30',
+        accentBar: 'bg-[#0C4A9E]',
+        headerBg: 'bg-[#E8F1FC]/40',
     },
     'tarif': {
         name: 'Panduan Tarif',
-        accentColor: '#D97706',
-        activePill: 'bg-amber-100/90 text-amber-900 font-extrabold shadow-xs ring-1 ring-amber-300/80',
-        accentBar: 'bg-amber-600',
-        headerBg: 'bg-amber-50/30',
+        accentColor: '#F59E0B',
+        activePill: 'bg-[#FEF3C7] text-[#92400E] font-extrabold shadow-xs ring-1 ring-[#F59E0B]/40',
+        accentBar: 'bg-[#F59E0B]',
+        headerBg: 'bg-[#FEF3C7]/35',
     },
     'berita': {
         name: 'Berita Dishub',
-        accentColor: '#2563EB',
-        activePill: 'bg-indigo-100/90 text-indigo-900 font-extrabold shadow-xs ring-1 ring-indigo-300/80',
-        accentBar: 'bg-indigo-600',
-        headerBg: 'bg-indigo-50/30',
+        accentColor: '#0C4A9E',
+        activePill: 'bg-[#E8F1FC] text-[#0C4A9E] font-extrabold shadow-xs ring-1 ring-[#0C4A9E]/30',
+        accentBar: 'bg-[#0C4A9E]',
+        headerBg: 'bg-[#E8F1FC]/40',
     },
     'aplikasi': {
         name: 'Aplikasi Mobile',
         accentColor: '#0D1B34',
-        activePill: 'bg-slate-900 text-white font-extrabold shadow-xs ring-1 ring-slate-800',
+        activePill: 'bg-[#0D1B34] text-white font-extrabold shadow-xs ring-1 ring-[#0D1B34]',
         accentBar: 'bg-[#0D1B34]',
-        headerBg: 'bg-slate-50/40',
+        headerBg: 'bg-slate-50/60',
     },
 };
 
@@ -474,7 +474,7 @@ export default function Welcome({ auth, routes = [], stops = [], buses = [], new
                         </div>
                         <div className="flex items-center gap-4 text-slate-300">
                             <span className="flex items-center gap-1.5">
-                                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                                <span className="w-2 h-2 rounded-full bg-[#1EA75A] animate-pulse" />
                                 <span>Status Sistem: <strong>Normal Operasional</strong></span>
                             </span>
                             <span className="hidden sm:inline">Call Center Dishub: <strong>(022) 522-0749</strong></span>
@@ -612,68 +612,112 @@ export default function Welcome({ auth, routes = [], stops = [], buses = [], new
                     />
                 </header>
 
-                {/* 3. HERO SECTION - AUTHENTIC BANDUNG PUBLIC TRANSIT */}
-                <section className="relative bg-gradient-to-b from-slate-50 via-blue-50/20 to-slate-50 border-b border-slate-200/80 py-12 lg:py-20 scroll-mt-20 overflow-hidden" id="cari-rute">
-                    {/* Subtle Ambient Background Gradients */}
-                    <div className="absolute top-0 right-1/4 w-96 h-96 bg-blue-400/10 rounded-full blur-3xl pointer-events-none -z-0" />
-                    <div className="absolute bottom-0 left-10 w-80 h-80 bg-emerald-400/10 rounded-full blur-3xl pointer-events-none -z-0" />
+                {/* 3. HERO SECTION - AUTHENTIC BANDUNG PUBLIC TRANSIT (Aligned with Lalampah App Palette) */}
+                <section className="relative bg-gradient-to-br from-[#E8F1FC]/80 via-white to-[#E8F7EE]/60 border-b border-[#E5E7EB] py-10 lg:py-16 scroll-mt-20 overflow-hidden" id="cari-rute">
+                    {/* Subtle Bandung Megamendung & Brand Ambient Gradients */}
+                    <img
+                        src="/images/batik_megamendung_lineart.png"
+                        alt=""
+                        aria-hidden="true"
+                        className="pointer-events-none select-none absolute -top-12 -right-16 w-[520px] opacity-[0.045] -z-0"
+                    />
+                    <div className="absolute -top-24 left-1/4 w-[420px] h-[420px] bg-[#0C4A9E]/10 rounded-full blur-3xl pointer-events-none -z-0" />
+                    <div className="absolute -bottom-24 right-12 w-96 h-96 bg-[#1EA75A]/10 rounded-full blur-3xl pointer-events-none -z-0" />
 
                     <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
                             {/* Left Column: Authentic Transit Planner */}
                             <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
                                 <div className="space-y-4">
-                                    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.12]">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#0C4A9E]/20 shadow-xs text-[11px] font-bold text-[#0C4A9E]">
+                                            <span className="relative flex h-2 w-2">
+                                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#1EA75A] opacity-75" />
+                                                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#1EA75A]" />
+                                            </span>
+                                            <span>BANDUNG SMART MOBILITY</span>
+                                            <span className="text-slate-300">•</span>
+                                            <span className="text-[#6B7280] font-semibold">Dishub Kota Bandung</span>
+                                        </div>
+                                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F0FDF4] border border-[#BBF7D0] text-[11px] font-semibold text-[#15803D] shadow-2xs">
+                                            <svg className="w-3.5 h-3.5 text-[#1EA75A]" viewBox="0 0 24 24" fill="currentColor">
+                                                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+                                            </svg>
+                                            Wargi Tatar Sunda
+                                        </span>
+                                    </div>
+
+                                    <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-black text-[#0D1B34] tracking-tight leading-[1.1]">
                                         Jadwal, Rute & Posisi Bus{' '}
-                                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0C4A9E] via-blue-600 to-sky-600">
+                                        <span className="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-[#0C4A9E] via-[#1EA75A] to-[#0C4A9E]">
                                             Real-Time
+                                            <span className="absolute left-0 -bottom-1 w-full h-1.5 rounded-full bg-gradient-to-r from-[#0C4A9E]/35 via-[#1EA75A]/45 to-[#F59E0B]/45" />
                                         </span>{' '}
                                         Kota Bandung
                                     </h1>
 
-                                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
-                                        Pantau pergerakan armada bus <strong>Trans Metro Bandung (TMB)</strong>, <strong>Trans Metro Pasundan (TMP)</strong>, dan <strong>DAMRI</strong> secara presisi dengan telemetri GPS terpadu satu pintu.
+                                    <p className="text-sm sm:text-base text-[#6B7280] leading-relaxed max-w-2xl">
+                                        Pantau pergerakan armada bus <strong className="text-[#0D1B34]">Trans Metro Bandung (TMB)</strong>, <strong className="text-[#0D1B34]">Trans Metro Pasundan (TMP)</strong>, dan <strong className="text-[#0D1B34]">DAMRI</strong> secara presisi dengan telemetri GPS terpadu satu pintu.
                                     </p>
 
-                                    <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-slate-500 font-medium">
-                                        <span className="flex items-center gap-1.5 bg-white/80 px-2.5 py-1 rounded-md border border-slate-200">
-                                            <span className="text-emerald-600 font-bold">⚡</span> GPS Refresh 5s
+                                    <div className="flex flex-wrap items-center gap-2.5 pt-1 text-xs font-semibold">
+                                        <span className="inline-flex items-center gap-1.5 bg-[#E8F7EE] text-[#168346] px-3 py-1.5 rounded-lg border border-[#1EA75A]/25 shadow-2xs">
+                                            <svg className="w-3.5 h-3.5 text-[#1EA75A]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                            </svg>
+                                            GPS Refresh 5s
                                         </span>
-                                        <span className="flex items-center gap-1.5 bg-white/80 px-2.5 py-1 rounded-md border border-slate-200">
-                                            <span className="text-[#0C4A9E] font-bold">💳</span> Integrasi QRIS & E-Money
+                                        <span className="inline-flex items-center gap-1.5 bg-[#E8F1FC] text-[#093570] px-3 py-1.5 rounded-lg border border-[#0C4A9E]/20 shadow-2xs">
+                                            <svg className="w-3.5 h-3.5 text-[#0C4A9E]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                                            </svg>
+                                            Integrasi QRIS & E-Money
                                         </span>
-                                        <span className="flex items-center gap-1.5 bg-white/80 px-2.5 py-1 rounded-md border border-slate-200">
-                                            <span className="text-blue-600 font-bold">🚏</span> Seluruh Halte & Koridor
+                                        <span className="inline-flex items-center gap-1.5 bg-[#FEF3C7]/75 text-[#92400E] px-3 py-1.5 rounded-lg border border-[#F59E0B]/30 shadow-2xs">
+                                            <svg className="w-3.5 h-3.5 text-[#F59E0B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                            </svg>
+                                            Seluruh Halte & Koridor
                                         </span>
                                     </div>
                                 </div>
 
                                 {/* REAL TRANSIT TRIP FINDER TOOL */}
-                                <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xl shadow-slate-200/40 space-y-4">
-                                    <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                                        <div className="flex items-center gap-2">
-                                            <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                                            <span className="text-xs font-black uppercase tracking-wider text-slate-800">
-                                                Cari Perjalanan & Rute Transit
-                                            </span>
+                                <div className="bg-white rounded-2xl border border-[#E5E7EB] p-5 sm:p-6 shadow-xl shadow-[#0C4A9E]/5 space-y-4">
+                                    <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
+                                        <div className="flex items-center gap-2.5">
+                                            <div className="w-8 h-8 rounded-lg bg-[#E8F1FC] text-[#0C4A9E] flex items-center justify-center">
+                                                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <span className="block text-xs font-black uppercase tracking-wider text-[#0D1B34]">
+                                                    Cari Perjalanan & Rute Transit
+                                                </span>
+                                                <span className="block text-[10px] text-[#6B7280] font-medium">
+                                                    Pilih halte asal & tujuan untuk rekomendasi koridor tercepat
+                                                </span>
+                                            </div>
                                         </div>
-                                        <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                                        <span className="text-[11px] font-bold text-[#168346] bg-[#E8F7EE] px-3 py-1 rounded-full border border-[#1EA75A]/30">
                                             Tarif Terintegrasi
                                         </span>
                                     </div>
 
                                     {/* Origin & Destination with Swap button */}
-                                    <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+                                    <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-center">
                                         <div className="relative">
-                                            <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 mb-1.5">
-                                                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" />
-                                                <span>Titik Berangkat / Halte Asal:</span>
+                                            <label className="flex items-center gap-1.5 text-xs font-bold text-[#0D1B34] mb-1.5">
+                                                <span className="w-2.5 h-2.5 rounded-full bg-[#1EA75A] ring-4 ring-[#1EA75A]/15 shrink-0" />
+                                                <span>Titik Berangkat / Halte Asal</span>
                                             </label>
                                             <div className="relative">
                                                 <select
                                                     value={selectedOrigin}
                                                     onChange={(e) => setSelectedOrigin(e.target.value)}
-                                                    className="w-full text-xs font-semibold rounded-xl border-slate-200 focus:border-[#0C4A9E] focus:ring-2 focus:ring-[#0C4A9E]/20 bg-slate-50/80 hover:bg-slate-50 py-3 pl-3.5 pr-8 transition-colors shadow-2xs"
+                                                    className="w-full text-xs font-semibold text-[#0D1B34] rounded-xl border-[#E5E7EB] focus:border-[#0C4A9E] focus:ring-2 focus:ring-[#0C4A9E]/20 bg-[#F9FAFB] hover:bg-white py-3 pl-3.5 pr-8 transition-all shadow-2xs"
                                                 >
                                                     {dynamicOrigins.map((orig, idx) => (
                                                         <option key={idx} value={orig}>
@@ -690,24 +734,24 @@ export default function Welcome({ auth, routes = [], stops = [], buses = [], new
                                                 type="button"
                                                 onClick={handleSwapLocations}
                                                 title="Tukar Asal dan Tujuan"
-                                                className="w-8 h-8 rounded-full bg-white border border-slate-200 shadow-md hover:shadow-lg hover:border-[#0C4A9E] text-slate-600 hover:text-[#0C4A9E] flex items-center justify-center transition-all duration-200 hover:rotate-180"
+                                                className="w-9 h-9 rounded-full bg-white border-2 border-[#E5E7EB] shadow-md hover:shadow-lg hover:border-[#0C4A9E] text-[#6B7280] hover:text-[#0C4A9E] flex items-center justify-center transition-all duration-200 hover:rotate-180"
                                             >
-                                                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                                                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.4} d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
                                                 </svg>
                                             </button>
                                         </div>
 
                                         <div>
-                                            <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 mb-1.5">
-                                                <span className="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0" />
-                                                <span>Tujuan / Halte Kedatangan:</span>
+                                            <label className="flex items-center gap-1.5 text-xs font-bold text-[#0D1B34] mb-1.5">
+                                                <span className="w-2.5 h-2.5 rounded-full bg-[#E53935] ring-4 ring-[#E53935]/15 shrink-0" />
+                                                <span>Tujuan / Halte Kedatangan</span>
                                             </label>
                                             <div className="relative">
                                                 <select
                                                     value={selectedDestination}
                                                     onChange={(e) => setSelectedDestination(e.target.value)}
-                                                    className="w-full text-xs font-semibold rounded-xl border-slate-200 focus:border-[#0C4A9E] focus:ring-2 focus:ring-[#0C4A9E]/20 bg-slate-50/80 hover:bg-slate-50 py-3 pl-3.5 pr-8 transition-colors shadow-2xs"
+                                                    className="w-full text-xs font-semibold text-[#0D1B34] rounded-xl border-[#E5E7EB] focus:border-[#0C4A9E] focus:ring-2 focus:ring-[#0C4A9E]/20 bg-[#F9FAFB] hover:bg-white py-3 pl-3.5 pr-8 transition-all shadow-2xs"
                                                 >
                                                     {dynamicDestinations.map((dest, idx) => (
                                                         <option key={idx} value={dest}>
@@ -720,10 +764,10 @@ export default function Welcome({ auth, routes = [], stops = [], buses = [], new
                                     </div>
 
                                     {/* Quick Selection Tags */}
-                                    <div className="space-y-1.5 pt-1">
+                                    <div className="space-y-2 pt-1">
                                         <div className="flex items-center justify-between text-[11px]">
-                                            <span className="font-bold text-slate-500">Rute Favorit Warga Bandung:</span>
-                                            <span className="text-slate-400">Klik untuk pilih rute</span>
+                                            <span className="font-bold text-[#6B7280]">Rute Favorit Warga Bandung:</span>
+                                            <span className="text-[#9CA3AF]">Klik untuk pilih rute</span>
                                         </div>
                                         <div className="flex flex-wrap items-center gap-1.5">
                                             {quickRouteTags.map((item, idx) => {
@@ -738,11 +782,11 @@ export default function Welcome({ auth, routes = [], stops = [], buses = [], new
                                                         }}
                                                         className={`text-[11px] px-3 py-1.5 rounded-lg font-semibold transition-all duration-150 flex items-center gap-1.5 ${
                                                             isSelected
-                                                                ? 'bg-[#0C4A9E] text-white shadow-sm ring-1 ring-[#0C4A9E]'
-                                                                : 'bg-slate-100/80 hover:bg-slate-200/80 text-slate-700 hover:text-slate-900 border border-slate-200/60'
+                                                                ? 'bg-[#0C4A9E] text-white shadow-sm ring-2 ring-[#0C4A9E]/20'
+                                                                : 'bg-[#F9FAFB] hover:bg-[#E8F1FC] text-[#0D1B34] hover:text-[#0C4A9E] border border-[#E5E7EB]'
                                                         }`}
                                                     >
-                                                        <span className={`px-1.5 py-0.2 rounded text-[10px] font-black ${isSelected ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-800'}`}>
+                                                        <span className={`px-1.5 py-0.5 rounded text-[10px] font-black ${isSelected ? 'bg-white/20 text-white' : 'bg-white text-[#0C4A9E] border border-[#E5E7EB]'}`}>
                                                             {item.code}
                                                         </span>
                                                         <span>{item.o} ➔ {item.d}</span>
@@ -752,45 +796,49 @@ export default function Welcome({ auth, routes = [], stops = [], buses = [], new
                                         </div>
                                     </div>
 
-                                    {/* Recommended Result Box */}
+                                    {/* Recommended Result Box (Lalampah Navy-Blue Banner + Transit Green CTA) */}
                                     {recommendedCorridor && (
-                                        <div className="mt-3 p-4 rounded-xl bg-gradient-to-r from-blue-50/90 via-sky-50/60 to-slate-50 border border-blue-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs">
-                                            <div className="space-y-1.5">
-                                                <div className="flex items-center gap-2">
+                                        <div className="relative mt-3 p-4 sm:p-4.5 rounded-xl bg-gradient-to-r from-[#0D1B34] via-[#0C4A9E] to-[#093570] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg shadow-[#0C4A9E]/15 overflow-hidden">
+                                            <div
+                                                className="absolute left-0 top-0 bottom-0 w-1.5"
+                                                style={{ backgroundColor: recommendedCorridor.color_hex || '#1EA75A' }}
+                                            />
+                                            <div className="space-y-1.5 pl-1">
+                                                <div className="flex flex-wrap items-center gap-2">
                                                     <span
-                                                        className="px-2.5 py-1 rounded-md text-[11px] font-black text-white shadow-xs"
-                                                        style={{ backgroundColor: recommendedCorridor.color_hex || '#0C4A9E' }}
+                                                        className="px-2.5 py-1 rounded-md text-[11px] font-black text-white shadow-xs ring-1 ring-white/25"
+                                                        style={{ backgroundColor: recommendedCorridor.color_hex || '#1EA75A' }}
                                                     >
                                                         {recommendedCorridor.code}
                                                     </span>
-                                                    <span className="text-xs font-black text-slate-900">
+                                                    <span className="text-xs sm:text-sm font-extrabold text-white">
                                                         {recommendedCorridor.name}
                                                     </span>
-                                                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200/60">
+                                                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#1EA75A]/25 text-[#4ADE80] border border-[#1EA75A]/40">
                                                         ● Beroperasi
                                                     </span>
                                                 </div>
-                                                <p className="text-[11px] text-slate-600 flex items-center gap-1.5">
+                                                <p className="text-[11px] text-blue-100/90 flex flex-wrap items-center gap-1.5">
                                                     <span>Rute:</span>
-                                                    <strong className="text-slate-900">{recommendedCorridor.origin}</strong>
-                                                    <span>➔</span>
-                                                    <strong className="text-slate-900">{recommendedCorridor.destination}</strong>
-                                                    <span className="text-slate-300">•</span>
-                                                    <span>Headway: <strong>~10 Menit</strong></span>
+                                                    <strong className="text-white">{recommendedCorridor.origin}</strong>
+                                                    <span className="text-[#F59E0B]">➔</span>
+                                                    <strong className="text-white">{recommendedCorridor.destination}</strong>
+                                                    <span className="text-blue-300/60">•</span>
+                                                    <span>Headway: <strong className="text-white">~10 Menit</strong></span>
                                                 </p>
                                             </div>
 
-                                            <div className="flex items-center gap-3 shrink-0 self-end sm:self-center">
+                                            <div className="flex items-center gap-3.5 shrink-0 self-end sm:self-center">
                                                 <div className="text-right">
-                                                    <span className="block text-[10px] text-slate-400 font-bold uppercase tracking-wider">Tarif Flat</span>
-                                                    <span className="text-base font-black text-emerald-700">
+                                                    <span className="block text-[10px] text-blue-200 font-bold uppercase tracking-wider">Tarif Flat</span>
+                                                    <span className="text-base font-black text-[#4ADE80]">
                                                         Rp {Number(recommendedCorridor.fare).toLocaleString('id-ID')}
                                                     </span>
                                                 </div>
                                                 <a
                                                     href="#koridor"
                                                     onClick={() => setExpandedRouteId(recommendedCorridor.id)}
-                                                    className="px-4 py-2.5 rounded-xl bg-[#0C4A9E] hover:bg-[#093570] text-white text-xs font-bold transition-all shadow-sm hover:shadow flex items-center gap-1.5"
+                                                    className="px-4 py-2.5 rounded-xl bg-[#1EA75A] hover:bg-[#168346] text-white text-xs font-extrabold transition-all shadow-sm hover:shadow flex items-center gap-1.5"
                                                 >
                                                     <span>Lihat Halte</span>
                                                     <span>→</span>
@@ -803,29 +851,29 @@ export default function Welcome({ auth, routes = [], stops = [], buses = [], new
 
                             {/* Right Column: Real Transit Visual Hub Card */}
                             <div className="lg:col-span-5 flex flex-col justify-between">
-                                <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xl shadow-slate-200/40 overflow-hidden flex flex-col h-full">
-                                    {/* Bus Image Container */}
-                                    <div className="relative h-48 bg-slate-900 overflow-hidden group">
+                                <div className="bg-white rounded-2xl border border-[#E5E7EB] shadow-xl shadow-[#0C4A9E]/5 overflow-hidden flex flex-col h-full">
+                                    {/* Bandung Aerial Transit Header */}
+                                    <div className="relative h-48 bg-[#0D1B34] overflow-hidden group">
                                         <img
-                                            src="/images/login_bus_bg.png"
-                                            alt="Armada Bus Trans Metro Bandung"
+                                            src="/images/home_map_aerial_bandung.jpg"
+                                            alt="Peta Udara Transit Kota Bandung"
                                             className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                                         />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
-                                        <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-                                            <span className="px-3 py-1 rounded-full bg-emerald-600/90 backdrop-blur-md text-white text-[11px] font-bold flex items-center gap-2 shadow-sm border border-emerald-400/30">
+                                        <div className="absolute inset-0 bg-gradient-to-t from-[#0D1B34] via-[#0C4A9E]/65 to-[#0D1B34]/45" />
+                                        <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
+                                            <span className="px-3 py-1 rounded-full bg-[#1EA75A] text-white text-[11px] font-bold flex items-center gap-2 shadow-md border border-white/25">
                                                 <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
                                                 <span>LIVE GPS TELEMETRY</span>
                                             </span>
-                                            <span className="px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-md text-slate-300 text-[10px] font-mono font-medium">
+                                            <span className="px-2.5 py-1 rounded-full bg-[#0D1B34]/70 backdrop-blur-md text-blue-100 text-[10px] font-mono font-semibold border border-white/15">
                                                 Bandung ITS Feed
                                             </span>
                                         </div>
-                                        <div className="absolute bottom-3 left-3 right-3 text-white">
-                                            <p className="text-xs font-bold text-white drop-shadow flex items-center gap-1.5">
+                                        <div className="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+                                            <p className="text-sm font-extrabold text-white drop-shadow flex items-center gap-1.5">
                                                 <span>Armada Trans Metro Bandung & Teman Bus</span>
                                             </p>
-                                            <p className="text-[11px] text-slate-300 drop-shadow mt-0.5">
+                                            <p className="text-[11px] text-blue-100/90 drop-shadow mt-0.5">
                                                 Dilengkapi AC, CCTV, GPS Tracker & ramah disabilitas
                                             </p>
                                         </div>
@@ -837,11 +885,11 @@ export default function Welcome({ auth, routes = [], stops = [], buses = [], new
                                             <div className="flex items-center justify-between mb-3">
                                                 <div className="flex items-center gap-2">
                                                     <span className="w-2 h-2 rounded-full bg-[#0C4A9E]" />
-                                                    <h3 className="text-xs font-black uppercase tracking-wider text-slate-800">
+                                                    <h3 className="text-xs font-black uppercase tracking-wider text-[#0D1B34]">
                                                         Status Kedatangan Terdekat
                                                     </h3>
                                                 </div>
-                                                <span className="text-[11px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/60 font-semibold">
+                                                <span className="text-[11px] font-mono text-[#168346] bg-[#E8F7EE] px-2.5 py-0.5 rounded-md border border-[#1EA75A]/30 font-semibold">
                                                     ● Real-Time
                                                 </span>
                                             </div>
@@ -852,51 +900,58 @@ export default function Welcome({ auth, routes = [], stops = [], buses = [], new
                                                         const current = bus.current_passengers ?? 0;
                                                         const max = bus.capacity ?? 45;
                                                         const pct = Math.min(100, Math.round((current / max) * 100));
-                                                        const occColor = pct > 85 ? 'bg-rose-500' : pct > 60 ? 'bg-amber-500' : 'bg-emerald-500';
+                                                        const occColor = pct > 85 ? 'bg-[#E53935]' : pct > 60 ? 'bg-[#F59E0B]' : 'bg-[#1EA75A]';
+                                                        const routeColor = bus.route?.color_hex || '#0C4A9E';
 
                                                         return (
                                                             <div
                                                                 key={bus.id || idx}
-                                                                className="p-3.5 rounded-xl bg-slate-50/90 border border-slate-200/80 flex flex-col gap-2 hover:bg-blue-50/40 hover:border-blue-200 transition-all duration-200 shadow-2xs"
+                                                                className="relative p-3.5 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] flex flex-col gap-2 hover:bg-[#E8F1FC]/60 hover:border-[#0C4A9E]/30 transition-all duration-200 shadow-2xs overflow-hidden"
                                                             >
-                                                                <div className="flex items-center justify-between">
+                                                                <div
+                                                                    className="absolute left-0 top-0 bottom-0 w-1"
+                                                                    style={{ backgroundColor: routeColor }}
+                                                                />
+                                                                <div className="flex items-center justify-between pl-1">
                                                                     <div className="flex items-center gap-3">
-                                                                        <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0C4A9E] to-blue-700 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-xs">
-                                                                            🚌
+                                                                        <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0C4A9E] to-[#093570] text-white flex items-center justify-center shrink-0 shadow-xs">
+                                                                            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.9} d="M8 7h8m-8 4h8m-7 6h6a2 2 0 002-2V7a3 3 0 00-3-3H10a3 3 0 00-3 3v8a2 2 0 002 2zm0 0v2m6-2v2" />
+                                                                            </svg>
                                                                         </div>
                                                                         <div>
                                                                             <div className="flex items-center gap-2">
-                                                                                <span className="font-mono font-black text-slate-900 text-xs tracking-tight">
+                                                                                <span className="font-mono font-black text-[#0D1B34] text-xs tracking-tight">
                                                                                     {bus.plate_number}
                                                                                 </span>
                                                                                 {bus.route && (
                                                                                     <span
                                                                                         className="px-2 py-0.5 rounded text-[10px] font-black text-white shadow-2xs"
-                                                                                        style={{ backgroundColor: bus.route.color_hex || '#0C4A9E' }}
+                                                                                        style={{ backgroundColor: routeColor }}
                                                                                     >
                                                                                         {bus.route.code}
                                                                                     </span>
                                                                                 )}
                                                                             </div>
-                                                                            <p className="text-[11px] text-slate-500 mt-0.5">
-                                                                                Pengemudi: <strong className="text-slate-700">{bus.driver_name || 'Petugas Dishub'}</strong>
+                                                                            <p className="text-[11px] text-[#6B7280] mt-0.5">
+                                                                                Pengemudi: <strong className="text-[#0D1B34]">{bus.driver_name || 'Petugas Dishub'}</strong>
                                                                             </p>
                                                                         </div>
                                                                     </div>
                                                                     <div className="text-right">
-                                                                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200/80">
-                                                                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                                                                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E8F7EE] text-[#168346] border border-[#1EA75A]/30">
+                                                                            <span className="w-1.5 h-1.5 rounded-full bg-[#1EA75A] animate-pulse" />
                                                                             Aktif di Jalur
                                                                         </span>
-                                                                        <span className="block text-[10px] text-slate-500 font-semibold mt-1">
-                                                                            {current} / {max} Kursi
+                                                                        <span className="block text-[10px] text-[#6B7280] font-semibold mt-1">
+                                                                            {current} / {max} Kursi ({pct}%)
                                                                         </span>
                                                                     </div>
                                                                 </div>
 
                                                                 {/* Passenger Occupancy Bar */}
-                                                                <div className="pt-1">
-                                                                    <div className="w-full bg-slate-200/70 h-1.5 rounded-full overflow-hidden">
+                                                                <div className="pt-1 pl-1">
+                                                                    <div className="w-full bg-[#E5E7EB] h-1.5 rounded-full overflow-hidden">
                                                                         <div
                                                                             className={`h-full ${occColor} transition-all duration-500 rounded-full`}
                                                                             style={{ width: `${pct}%` }}
@@ -907,29 +962,41 @@ export default function Welcome({ auth, routes = [], stops = [], buses = [], new
                                                         );
                                                     })
                                                 ) : (
-                                                    <div className="text-center py-6 text-xs text-slate-500">
+                                                    <div className="text-center py-6 text-xs text-[#6B7280]">
                                                         Memuat data telemetri bus...
                                                     </div>
                                                 )}
                                             </div>
                                         </div>
 
-                                        {/* Bottom Quick Metric strip with icons */}
+                                        {/* Bottom Quick Metric strip matching Lalampah Blue, Green & Yellow */}
                                         <div className="pt-3 border-t border-slate-100 grid grid-cols-3 gap-2.5 text-center">
-                                            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/60 shadow-2xs">
-                                                <div className="text-sm mb-0.5">🚏</div>
-                                                <p className="text-xl font-black text-slate-900">{stats?.totalRoutes ?? routes.length}</p>
-                                                <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Koridor Bus</p>
+                                            <div className="p-3 rounded-xl bg-[#E8F1FC]/75 border border-[#0C4A9E]/15 shadow-2xs">
+                                                <div className="w-6 h-6 mx-auto mb-1 rounded-lg bg-[#0C4A9E]/15 text-[#0C4A9E] flex items-center justify-center">
+                                                    <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                                                    </svg>
+                                                </div>
+                                                <p className="text-xl font-black text-[#0D1B34]">{stats?.totalRoutes ?? routes.length}</p>
+                                                <p className="text-[10px] font-bold text-[#093570] uppercase tracking-wider">Koridor Bus</p>
                                             </div>
-                                            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/60 shadow-2xs">
-                                                <div className="text-sm mb-0.5">🛰️</div>
-                                                <p className="text-xl font-black text-blue-700">{stats?.totalBuses ?? buses.length}</p>
-                                                <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Armada GPS</p>
+                                            <div className="p-3 rounded-xl bg-[#E8F7EE]/85 border border-[#1EA75A]/20 shadow-2xs">
+                                                <div className="w-6 h-6 mx-auto mb-1 rounded-lg bg-[#1EA75A]/15 text-[#168346] flex items-center justify-center">
+                                                    <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                                                    </svg>
+                                                </div>
+                                                <p className="text-xl font-black text-[#168346]">{stats?.totalBuses ?? buses.length}</p>
+                                                <p className="text-[10px] font-bold text-[#168346] uppercase tracking-wider">Armada GPS</p>
                                             </div>
-                                            <div className="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200/60 shadow-2xs">
-                                                <div className="text-sm mb-0.5">🎟️</div>
-                                                <p className="text-xl font-black text-emerald-700">Rp 5.000</p>
-                                                <p className="text-[10px] font-bold text-emerald-800 uppercase tracking-wider">Tarif Flat</p>
+                                            <div className="p-3 rounded-xl bg-[#FEF3C7]/75 border border-[#F59E0B]/25 shadow-2xs">
+                                                <div className="w-6 h-6 mx-auto mb-1 rounded-lg bg-[#F59E0B]/20 text-[#92400E] flex items-center justify-center">
+                                                    <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+                                                    </svg>
+                                                </div>
+                                                <p className="text-xl font-black text-[#92400E]">Rp 5.000</p>
+                                                <p className="text-[10px] font-bold text-[#92400E] uppercase tracking-wider">Tarif Flat</p>
                                             </div>
                                         </div>
                                     </div>
@@ -1760,7 +1827,7 @@ export default function Welcome({ auth, routes = [], stops = [], buses = [], new
                                     <a
                                         href="/downloads/lalampah-v1.0.4.apk"
                                         download="lalampah-v1.0.4.apk"
-                                        className="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-2.5 shadow-sm transition-colors"
+                                        className="px-6 py-3.5 rounded-xl bg-[#1EA75A] hover:bg-[#168346] text-white text-xs font-bold flex items-center gap-2.5 shadow-sm transition-colors"
                                     >
                                         <svg className="w-4 h-4 text-white shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />

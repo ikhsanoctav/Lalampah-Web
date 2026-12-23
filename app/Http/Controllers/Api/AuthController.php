@@ -158,19 +158,22 @@ class AuthController extends Controller
         })->first();
 
         // Validasi kecocokan password hash ATAU headunit_pin
-        $isSecretValid = $user && (
-            Hash::check($secret, $user->password)
-            || (!empty($user->headunit_pin) && (
-                $user->headunit_pin === (string) $secret
-                || Hash::check($secret, $user->headunit_pin)
-            ))
+        $passwordMatched = $user && Hash::check($secret, $user->password);
+        $pinMatched = $user && !$passwordMatched && !empty($user->headunit_pin) && (
+            hash_equals((string) $user->headunit_pin, (string) $secret)
+            || Hash::check($secret, $user->headunit_pin)
         );
 
-        if (!$user || !$isSecretValid) {
+        if (!$user || (!$passwordMatched && !$pinMatched)) {
             return response()->json([
                 'status' => 'error',
                 'message' => 'Kredensial (User ID / NIP / Email) atau PIN / kata sandi tidak cocok.',
             ], 401);
+        }
+
+        // Upgrade hash lama (mis. bcrypt) ke algoritma aktif (argon2id) secara otomatis saat login
+        if ($passwordMatched && Hash::needsRehash($user->password)) {
+            $user->forceFill(['password' => Hash::make($secret)])->save();
         }
 
         $token = $user->createToken('lalampah_android_token')->plainTextToken;

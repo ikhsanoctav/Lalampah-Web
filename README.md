@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="public/images/logo_lalampah_horizontal.png" alt="Logo Lalampah" width="320" />
+</p>
+
 # 🚌 LALAMPAH — Sistem Manajemen & Layanan Mobilitas Transit Terpadu Kota Bandung
 
 **LALAMPAH** (*Layanan Lacak Mobilitas Pangangkutan Harian*) adalah platform web & API backend terpadu untuk manajemen operasional angkutan perkotaan Kota Bandung dan Bandung Raya (**Trans Metro Bandung / TMB**, **Trans Metro Pasundan / TMP**, dan **Perum DAMRI**).
