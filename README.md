@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/images/logo_lalampah_horizontal.png" alt="Logo Lalampah" width="320" />
+  <img src="public/images/logo_lalampah_horizontal.png" alt="Logo Lalampah" width="520" />
 </p>
 
 # 🚌 LALAMPAH — Sistem Manajemen & Layanan Mobilitas Transit Terpadu Kota Bandung
