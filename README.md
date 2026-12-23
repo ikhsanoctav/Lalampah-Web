@@ -13,6 +13,14 @@ Sistem ini dibangun menggunakan **Laravel 13**, **Inertia.js + React**, **Tailwi
 
 ---
 
+## 🔗 Ekosistem Lalampah
+
+1. **[Lalampah-Web](https://github.com/ikhsanoctav/Lalampah-Web)** *(Repositori ini)* — Portal web publik, dashboard operasional multi-role (Superadmin Dishub, Operator Armada, Petugas Halte, Pengemudi, Penumpang), dan REST API backend (Laravel + React).
+2. **[LalampahApps](https://github.com/ikhsanoctav/LalampahApps)** — Aplikasi mobile Android untuk penumpang komuter.
+3. **[LalampahUI](https://github.com/ikhsanoctav/LalampahUI)** — Aplikasi Head Unit / Display Kabin Bus untuk QRIS dinamis, indikator halte berikutnya, dan pengumuman suara otomatis.
+
+---
+
 ## ✨ Fitur Utama
 
 - **Pemantauan Peta Telematika Real-Time (Leaflet GIS)**
