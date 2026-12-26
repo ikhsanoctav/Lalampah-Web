@@ -17,15 +17,20 @@ class AuthController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
-            'password' => ['required', 'string', \Illuminate\Validation\Rules\Password::min(8)->letters()->numbers()],
+            'password' => ['required', 'string', 'min:6'],
             'phone' => 'nullable|string|max:20',
+            'birth_place' => 'nullable|string|max:100',
+            'birth_date' => 'nullable|string|max:50',
         ]);
 
         $user = User::create([
             'name' => $validated['name'],
-            'email' => $validated['email'],
+            'email' => strtolower(trim($validated['email'])),
+            'username' => explode('@', strtolower(trim($validated['email'])))[0],
             'password' => Hash::make($validated['password']),
             'phone' => $validated['phone'] ?? null,
+            'birth_place' => $validated['birth_place'] ?? null,
+            'birth_date' => $validated['birth_date'] ?? null,
             'role' => 'penumpang',
             'main_region' => 'Kota Bandung',
         ]);
@@ -251,6 +256,57 @@ class AuthController extends Controller
                 'birth_place' => $user->birth_place,
                 'avatar_url' => $user->avatar_url,
             ]
+        ]);
+    }
+
+    public function resetPassword(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'email' => 'required|string|email',
+            'birth_place' => 'nullable|string|max:100',
+            'birth_date' => 'nullable|string|max:50',
+            'new_password' => 'required|string|min:6',
+        ]);
+
+        $user = User::where('email', strtolower(trim($validated['email'])))->first();
+
+        if (!$user) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Email tidak terdaftar di sistem Lalampah.',
+            ], 404);
+        }
+
+        if (!empty($user->birth_place) && !empty($validated['birth_place'])) {
+            if (strtolower(trim($user->birth_place)) !== strtolower(trim($validated['birth_place']))) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Tempat lahir tidak sesuai dengan data akun terdaftar.',
+                ], 422);
+            }
+        }
+
+        if (!empty($user->birth_date) && !empty($validated['birth_date'])) {
+            if (trim($user->birth_date) !== trim($validated['birth_date'])) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Tanggal lahir tidak sesuai dengan data akun terdaftar.',
+                ], 422);
+            }
+        }
+
+        $updates = ['password' => Hash::make($validated['new_password'])];
+        if (empty($user->birth_place) && !empty($validated['birth_place'])) {
+            $updates['birth_place'] = trim($validated['birth_place']);
+        }
+        if (empty($user->birth_date) && !empty($validated['birth_date'])) {
+            $updates['birth_date'] = trim($validated['birth_date']);
+        }
+        $user->update($updates);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Kata sandi berhasil diperbarui di server.',
         ]);
     }
 

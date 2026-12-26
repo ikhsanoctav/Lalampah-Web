@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import RealTimeTransitMap from '@/Components/RealTimeTransitMap';
 import ServicePerformanceCharts from '@/Components/ServicePerformanceCharts';
 import Pagination from '@/Components/Pagination';
+import ConfirmModal from '@/Components/ConfirmModal';
 import { getRouteEndpoints } from '@/Utils/busUtils';
 import { triggerToast } from '@/Components/ToastContainer';
 import { useForm, usePage, router } from '@inertiajs/react';
@@ -197,6 +198,7 @@ export default function OperatorPanel({
                         window.dispatchEvent(
                             new CustomEvent('lalampah:notification', {
                                 detail: {
+                                    roles: ['operator', 'superadmin', 'petugas'],
                                     type: 'proximity',
                                     title: isAtStop ? `Armada Tiba di ${stop.name}` : `Armada Mendekati ${stop.name}`,
                                     message: isAtStop
@@ -239,6 +241,7 @@ export default function OperatorPanel({
         window.dispatchEvent(
             new CustomEvent('lalampah:notification', {
                 detail: {
+                    roles: ['operator', 'superadmin', 'petugas'],
                     type: 'proximity',
                     title: `Simulasi Radar: ${targetBus.plate_number}`,
                     message: `Armada mendekati ${targetStop.name} (~350m). Koordinasi petugas halte standby.`,
@@ -306,12 +309,20 @@ export default function OperatorPanel({
         });
     };
 
+    const [confirmState, setConfirmState] = useState({ show: false, title: '', message: '', onConfirm: null });
+
     const handleDeleteBus = (bus) => {
-        if (confirm(`Yakin ingin menghapus armada bus ${bus.plate_number}?`)) {
-            router.delete(route('web.operator.bus.delete', bus.id), {
-                preserveScroll: true,
-            });
-        }
+        setConfirmState({
+            show: true,
+            title: 'Hapus Armada Bus',
+            message: `Yakin ingin menghapus armada bus ${bus.plate_number}? Data penugasan terkait unit ini akan dihapus.`,
+            onConfirm: () => {
+                setConfirmState((prev) => ({ ...prev, show: false }));
+                router.delete(route('web.operator.bus.delete', bus.id), {
+                    preserveScroll: true,
+                });
+            },
+        });
     };
 
     return (
@@ -1307,6 +1318,16 @@ export default function OperatorPanel({
                     </div>
                 </div>
             )}
+
+            <ConfirmModal
+                show={confirmState.show}
+                title={confirmState.title}
+                message={confirmState.message}
+                confirmLabel="Ya, Hapus"
+                variant="danger"
+                onConfirm={confirmState.onConfirm}
+                onCancel={() => setConfirmState((prev) => ({ ...prev, show: false }))}
+            />
         </div>
     );
 }

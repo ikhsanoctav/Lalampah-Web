@@ -3,6 +3,8 @@ import RealTimeTransitMap from '@/Components/RealTimeTransitMap';
 import ServicePerformanceCharts from '@/Components/ServicePerformanceCharts';
 import LocationPickerMap from '@/Components/LocationPickerMap';
 import Pagination from '@/Components/Pagination';
+import ConfirmModal from '@/Components/ConfirmModal';
+import { triggerToast } from '@/Components/ToastContainer';
 import { getRouteEndpoints } from '@/Utils/busUtils';
 import { useForm, router } from '@inertiajs/react';
 
@@ -141,12 +143,20 @@ export default function SuperadminPanel({
         });
     };
 
+    const [confirmState, setConfirmState] = useState({ show: false, title: '', message: '', onConfirm: null });
+
     const handleDeleteRoute = (r) => {
-        if (confirm(`Yakin ingin menghapus koridor ${r.code} - ${r.name}?\nSeluruh halte dan jadwal armada di rute ini akan ikut dinonaktifkan.`)) {
-            router.delete(route('web.superadmin.route.delete', r.id), {
-                preserveScroll: true,
-            });
-        }
+        setConfirmState({
+            show: true,
+            title: 'Hapus Koridor Transit',
+            message: `Yakin ingin menghapus koridor ${r.code} - ${r.name}?\nSeluruh halte dan jadwal armada di rute ini akan ikut dinonaktifkan.`,
+            onConfirm: () => {
+                setConfirmState((prev) => ({ ...prev, show: false }));
+                router.delete(route('web.superadmin.route.delete', r.id), {
+                    preserveScroll: true,
+                });
+            },
+        });
     };
 
     // 2. BUS STOP GIS MODAL STATE
@@ -224,7 +234,11 @@ export default function SuperadminPanel({
 
     const handleGetGpsCurrentLocation = () => {
         if (!navigator.geolocation) {
-            alert('Geolocation tidak didukung di browser ini.');
+            triggerToast({
+                type: 'warning',
+                title: 'Geolocation Tidak Tersedia',
+                message: 'Browser ini tidak mendukung pengambilan lokasi GPS otomatis.',
+            });
             return;
         }
         navigator.geolocation.getCurrentPosition(
@@ -234,7 +248,11 @@ export default function SuperadminPanel({
                 handleStopCoordFromMap(curLat, curLng);
             },
             (err) => {
-                alert('Gagal mengambil lokasi GPS saat ini: ' + err.message);
+                triggerToast({
+                    type: 'error',
+                    title: 'Gagal Mengambil Lokasi GPS',
+                    message: err.message || 'Pastikan izin lokasi browser aktif.',
+                });
             },
             { enableHighAccuracy: true, timeout: 10000 }
         );
@@ -252,11 +270,17 @@ export default function SuperadminPanel({
     };
 
     const handleDeleteStop = (s) => {
-        if (confirm(`Hapus titik halte ${s.name} dari koordinat GIS?`)) {
-            router.delete(route('web.superadmin.stop.delete', s.id), {
-                preserveScroll: true,
-            });
-        }
+        setConfirmState({
+            show: true,
+            title: 'Hapus Titik Halte GIS',
+            message: `Hapus titik halte ${s.name} dari koordinat GIS?`,
+            onConfirm: () => {
+                setConfirmState((prev) => ({ ...prev, show: false }));
+                router.delete(route('web.superadmin.stop.delete', s.id), {
+                    preserveScroll: true,
+                });
+            },
+        });
     };
 
     // 3. NEWS CMS MODAL STATE (Full CRUD)
@@ -362,14 +386,20 @@ export default function SuperadminPanel({
     const handleDeleteCampaign = (item) => {
         const target = item || activeCampaign;
         if (!target?.id) return;
-        if (confirm(`Apakah Anda yakin ingin menghapus banner kampanye "${target.title}"?`)) {
-            router.delete(route('web.campaign.delete', target.id), {
-                preserveScroll: true,
-                onSuccess: () => {
-                    setActiveCarouselIndex(0);
-                },
-            });
-        }
+        setConfirmState({
+            show: true,
+            title: 'Hapus Banner Kampanye',
+            message: `Apakah Anda yakin ingin menghapus banner kampanye "${target.title}"?`,
+            onConfirm: () => {
+                setConfirmState((prev) => ({ ...prev, show: false }));
+                router.delete(route('web.campaign.delete', target.id), {
+                    preserveScroll: true,
+                    onSuccess: () => {
+                        setActiveCarouselIndex(0);
+                    },
+                });
+            },
+        });
     };
 
     const handleToggleCampaign = (campaignId) => {
@@ -524,18 +554,28 @@ export default function SuperadminPanel({
                 console.error('Save user validation error:', err);
                 const firstMsg = Object.values(err)[0];
                 if (firstMsg) {
-                    alert('Gagal menyimpan: ' + firstMsg);
+                    triggerToast({
+                        type: 'error',
+                        title: 'Gagal Menyimpan Akun',
+                        message: String(firstMsg),
+                    });
                 }
             },
         });
     };
 
     const handleDeleteUser = (u) => {
-        if (confirm(`Yakin ingin menghapus akun ${u.name} (${u.role})?\nAkses login akan dicabut permanen.`)) {
-            router.delete(route('web.superadmin.user.delete', u.id), {
-                preserveScroll: true,
-            });
-        }
+        setConfirmState({
+            show: true,
+            title: 'Hapus Akun Pengguna',
+            message: `Yakin ingin menghapus akun ${u.name} (${u.role})?\nAkses login akan dicabut permanen.`,
+            onConfirm: () => {
+                setConfirmState((prev) => ({ ...prev, show: false }));
+                router.delete(route('web.superadmin.user.delete', u.id), {
+                    preserveScroll: true,
+                });
+            },
+        });
     };
 
     return (
@@ -1476,9 +1516,15 @@ export default function SuperadminPanel({
                                             <button
                                                 type="button"
                                                 onClick={() => {
-                                                    if (confirm(`Hapus berita '${n.title}'?\nBerita ini akan hilang dari aplikasi mobile pengguna.`)) {
-                                                        router.delete(route('web.superadmin.news.delete', n.id), { preserveScroll: true });
-                                                    }
+                                                    setConfirmState({
+                                                        show: true,
+                                                        title: 'Hapus Berita / Warta',
+                                                        message: `Hapus berita '${n.title}'?\nBerita ini akan hilang dari aplikasi mobile pengguna.`,
+                                                        onConfirm: () => {
+                                                            setConfirmState((prev) => ({ ...prev, show: false }));
+                                                            router.delete(route('web.superadmin.news.delete', n.id), { preserveScroll: true });
+                                                        },
+                                                    });
                                                 }}
                                                 className="px-2 py-1 rounded bg-rose-50 text-rose-700 font-semibold text-[11px] hover:bg-rose-100 cursor-pointer"
                                             >
@@ -3064,6 +3110,16 @@ export default function SuperadminPanel({
                     </div>
                 </div>
             )}
+
+            <ConfirmModal
+                show={confirmState.show}
+                title={confirmState.title}
+                message={confirmState.message}
+                confirmLabel="Ya, Hapus"
+                variant="danger"
+                onConfirm={confirmState.onConfirm}
+                onCancel={() => setConfirmState((prev) => ({ ...prev, show: false }))}
+            />
         </div>
     );
 }

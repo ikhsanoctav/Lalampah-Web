@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { usePage } from '@inertiajs/react';
 
 // Custom event dispatcher helper that any component can use
@@ -23,8 +23,15 @@ export default function ToastContainer() {
     const pageProps = usePage()?.props || {};
     const { flashMessage, verifyResult } = pageProps;
     const [toasts, setToasts] = useState([]);
+    const timersRef = useRef({});
+    const lastFlashKeyRef = useRef(null);
+    const lastVerifyKeyRef = useRef(null);
 
     const removeToast = (id) => {
+        if (timersRef.current[id]) {
+            clearTimeout(timersRef.current[id]);
+            delete timersRef.current[id];
+        }
         setToasts((prev) => (Array.isArray(prev) ? prev.filter((t) => t && t.id !== id) : []));
     };
 
@@ -40,14 +47,18 @@ export default function ToastContainer() {
             });
 
             if (newToast.duration > 0) {
-                setTimeout(() => {
+                timersRef.current[newToast.id] = setTimeout(() => {
                     removeToast(newToast.id);
                 }, newToast.duration);
             }
         };
 
         window.addEventListener('lalampah:toast', handleNewToast);
-        return () => window.removeEventListener('lalampah:toast', handleNewToast);
+        return () => {
+            window.removeEventListener('lalampah:toast', handleNewToast);
+            Object.values(timersRef.current).forEach(clearTimeout);
+            timersRef.current = {};
+        };
     }, []);
 
     // Watch Inertia flashMessage props
@@ -55,7 +66,9 @@ export default function ToastContainer() {
         if (flashMessage) {
             const text = typeof flashMessage === 'string' ? flashMessage : flashMessage.text || flashMessage.message;
             const type = flashMessage.type === 'danger' || flashMessage.type === 'error' ? 'error' : (flashMessage.type || 'success');
-            if (text) {
+            const key = `${type}:${text}`;
+            if (text && lastFlashKeyRef.current !== key) {
+                lastFlashKeyRef.current = key;
                 triggerToast({
                     type,
                     title: type === 'error' ? 'Pemberitahuan Sistem' : 'Operasional Berhasil',
@@ -63,18 +76,26 @@ export default function ToastContainer() {
                     duration: 5000,
                 });
             }
+        } else {
+            lastFlashKeyRef.current = null;
         }
     }, [flashMessage]);
 
     // Watch verifyResult props (from Petugas scanner)
     useEffect(() => {
         if (verifyResult) {
-            triggerToast({
-                type: verifyResult.success ? 'success' : 'error',
-                title: verifyResult.title || (verifyResult.success ? 'Tiket Sah' : 'Verifikasi Gagal'),
-                message: verifyResult.message || '',
-                duration: 5000,
-            });
+            const key = `${verifyResult.success}:${verifyResult.title}:${verifyResult.message}`;
+            if (lastVerifyKeyRef.current !== key) {
+                lastVerifyKeyRef.current = key;
+                triggerToast({
+                    type: verifyResult.success ? 'success' : 'error',
+                    title: verifyResult.title || (verifyResult.success ? 'Tiket Sah' : 'Verifikasi Gagal'),
+                    message: verifyResult.message || '',
+                    duration: 5000,
+                });
+            }
+        } else {
+            lastVerifyKeyRef.current = null;
         }
     }, [verifyResult]);
 

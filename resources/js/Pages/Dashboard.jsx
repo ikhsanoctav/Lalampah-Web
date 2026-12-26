@@ -65,6 +65,9 @@ export default function Dashboard({
     const [activeSosBuses, setActiveSosBuses] = useState([]);
     const lastKnownTicketIdRef = useRef(tickets?.[0]?.id || null);
     const isFirstSyncRef = useRef(true);
+    const roleRef = useRef(role);
+    const lastSosIdsRef = useRef(new Set());
+    useEffect(() => { roleRef.current = role; }, [role]);
 
     // Selected items for modal inspectors
     const [selectedBus, setSelectedBus] = useState(null);
@@ -96,35 +99,40 @@ export default function Dashboard({
                     isFirstSyncRef.current = false;
 
                     if (isNewTransaction) {
-                        const busPlate = newest.bus?.plate_number || 'Armada Bus';
-                        const method = newest.payment_method || 'QRIS / Tap';
-                        const fareText = Number(newest.fare || 0) === 0 ? 'Bebas Biaya (Transit 2 Jam)' : `Rp ${Number(newest.fare).toLocaleString('id-ID')}`;
+                        const currentRole = roleRef.current;
+                        const isOperationalRole = ['superadmin', 'operator', 'petugas', 'pengemudi'].includes(currentRole);
 
-                        const isDriverRole = (role === 'pengemudi');
-                        const toastTitle = isDriverRole ? '🔔 Pembayaran Berhasil Diterima!' : 'Penumpang Baru Terlayani';
-                        const toastMessage = isDriverRole
-                            ? `+1 Penumpang membayar tiket via ${method} (${fareText}) di armada ${busPlate}. Muatan kabin bertambah.`
-                            : `+1 Penumpang di armada ${busPlate} via ${method} (${fareText}).`;
+                        if (isOperationalRole) {
+                            const busPlate = newest.bus?.plate_number || 'Armada Bus';
+                            const method = newest.payment_method || 'QRIS / Tap';
+                            const fareText = Number(newest.fare || 0) === 0 ? 'Bebas Biaya (Transit 2 Jam)' : `Rp ${Number(newest.fare).toLocaleString('id-ID')}`;
 
-                        // Dispatch Toast & Topbar Notification
-                        window.dispatchEvent(new CustomEvent('lalampah:toast', {
-                            detail: {
-                                id: 'tx-' + newest.id + '-' + Date.now(),
-                                type: 'success',
-                                title: toastTitle,
-                                message: toastMessage,
-                                duration: 6000,
-                                timestamp: new Date(),
-                            }
-                        }));
+                            const isDriverRole = (currentRole === 'pengemudi');
+                            const toastTitle = isDriverRole ? 'Pembayaran Berhasil Diterima' : 'Penumpang Baru Terlayani';
+                            const toastMessage = isDriverRole
+                                ? `+1 Penumpang membayar tiket via ${method} (${fareText}) di armada ${busPlate}. Muatan kabin bertambah.`
+                                : `+1 Penumpang di armada ${busPlate} via ${method} (${fareText}).`;
 
-                        window.dispatchEvent(new CustomEvent('lalampah:notification', {
-                            detail: {
-                                type: Number(newest.fare || 0) === 0 ? 'transit_valid' : 'tap_in',
-                                title: isDriverRole ? `Pembayaran Masuk (${busPlate})` : (Number(newest.fare || 0) === 0 ? 'Transit 2 Jam Sah' : 'Transaksi Penumpang Masuk'),
-                                message: `Tiket #${newest.ticket_code} aktif di ${busPlate} via ${method}.`,
-                            }
-                        }));
+                            window.dispatchEvent(new CustomEvent('lalampah:toast', {
+                                detail: {
+                                    id: 'tx-' + newest.id + '-' + Date.now(),
+                                    type: 'success',
+                                    title: toastTitle,
+                                    message: toastMessage,
+                                    duration: 6000,
+                                    timestamp: new Date(),
+                                }
+                            }));
+
+                            window.dispatchEvent(new CustomEvent('lalampah:notification', {
+                                detail: {
+                                    roles: ['superadmin', 'operator', 'petugas', 'pengemudi'],
+                                    type: Number(newest.fare || 0) === 0 ? 'transit_valid' : 'tap_in',
+                                    title: isDriverRole ? `Pembayaran Masuk (${busPlate})` : (Number(newest.fare || 0) === 0 ? 'Transit 2 Jam Sah' : 'Transaksi Penumpang Masuk'),
+                                    message: `Tiket #${newest.ticket_code} aktif di ${busPlate} via ${method}.`,
+                                }
+                            }));
+                        }
                     } else if (isFirstSyncRef.current) {
                         isFirstSyncRef.current = false;
                     }
@@ -133,7 +141,36 @@ export default function Dashboard({
                     isFirstSyncRef.current = false;
                 }
 
-                if (data.active_sos_buses) setActiveSosBuses(data.active_sos_buses);
+                if (data.active_sos_buses) {
+                    setActiveSosBuses(data.active_sos_buses);
+                    const currentSosIds = new Set(data.active_sos_buses.map((b) => b.id));
+                    const currentRole = roleRef.current;
+                    if (['superadmin', 'operator'].includes(currentRole)) {
+                        data.active_sos_buses.forEach((sosBus) => {
+                            if (!lastSosIdsRef.current.has(sosBus.id)) {
+                                window.dispatchEvent(new CustomEvent('lalampah:toast', {
+                                    detail: {
+                                        id: 'sos-' + sosBus.id + '-' + Date.now(),
+                                        type: 'error',
+                                        title: `DARURAT PANIC SOS (${sosBus.plate_number})`,
+                                        message: `Pengemudi ${sosBus.driver_name || 'Armada'} mengaktifkan sinyal SOS! Segera tindak lanjuti.`,
+                                        duration: 8000,
+                                        timestamp: new Date(),
+                                    }
+                                }));
+                                window.dispatchEvent(new CustomEvent('lalampah:notification', {
+                                    detail: {
+                                        roles: ['superadmin', 'operator'],
+                                        type: 'sos',
+                                        title: `Sinyal Panic SOS: ${sosBus.plate_number}`,
+                                        message: `Pengemudi ${sosBus.driver_name || 'Armada'} membutuhkan bantuan darurat di jalur.`,
+                                    }
+                                }));
+                            }
+                        });
+                    }
+                    lastSosIdsRef.current = currentSosIds;
+                }
                 setLastSyncTime(new Date());
             }
         } catch (err) {
@@ -253,6 +290,7 @@ export default function Dashboard({
 
     return (
         <AuthenticatedLayout
+            role={role}
             currentTab={activeTab}
             onTabChange={(tab) => {
                 setActiveTab(tab);

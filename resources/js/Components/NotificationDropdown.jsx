@@ -1,58 +1,130 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { usePage } from '@inertiajs/react';
 
-export default function NotificationDropdown() {
-    const pageProps = usePage()?.props || {};
-    const auth = pageProps.auth || {};
-    const user = auth?.user;
-    const [isOpen, setIsOpen] = useState(false);
-    const [filter, setFilter] = useState('ALL'); // 'ALL', 'UNREAD'
-    const dropdownRef = useRef(null);
-
-    // Initial default notifications with realistic Dishub operational alerts
-    const initialItems = [
+const ROLE_DEFAULT_NOTIFICATIONS = {
+    superadmin: [
         {
-            id: 'sys-ready',
+            id: 'sys-superadmin-gis',
             type: 'telematics',
-            title: 'Sistem Lalampah Siap Operasional',
-            message: 'Telematika GPS, integrasi tiket QRIS, dan pemantauan armada Dishub Bandung aktif.',
+            title: 'Pusat Kendali Dishub Aktif',
+            message: 'Telemetri GPS seluruh koridor, editor halte GIS, dan pemantauan Panic SOS siap digunakan.',
             time: 'Baru saja',
             timestamp: Date.now(),
             isRead: false,
         },
-    ];
+        {
+            id: 'sys-superadmin-audit',
+            type: 'transit_valid',
+            title: 'Sinkronisasi Audit Tiket QRIS',
+            message: 'Validasi transaksi lintas operator TMB, TMP, dan DAMRI terpantau real-time.',
+            time: 'Sistem',
+            timestamp: Date.now(),
+            isRead: true,
+        },
+    ],
+    operator: [
+        {
+            id: 'sys-operator-fleet',
+            type: 'duty_start',
+            title: 'Radar Armada Operator Aktif',
+            message: 'Pantau kesiapan unit bus, penugasan pengemudi, masa berlaku KIR, dan laporan ritase.',
+            time: 'Baru saja',
+            timestamp: Date.now(),
+            isRead: false,
+        },
+    ],
+    petugas: [
+        {
+            id: 'sys-petugas-scanner',
+            type: 'tap_in',
+            title: 'Scanner Loket Halte Siap',
+            message: 'Anda dapat memindai tiket QRIS penumpang dan mencatat penumpang khusus di halte tugas.',
+            time: 'Baru saja',
+            timestamp: Date.now(),
+            isRead: false,
+        },
+    ],
+    pengemudi: [
+        {
+            id: 'sys-pengemudi-cockpit',
+            type: 'duty_start',
+            title: 'Cockpit Dinas & Head Unit Terhubung',
+            message: 'Pembayaran QRIS onboard penumpang dan tombol darurat Panic SOS siap digunakan selama dinas.',
+            time: 'Baru saja',
+            timestamp: Date.now(),
+            isRead: false,
+        },
+    ],
+    penumpang: [
+        {
+            id: 'sys-penumpang-transit',
+            type: 'transit_valid',
+            title: 'Selamat Datang di Lalampah Bandung',
+            message: 'Nikmati tarif flat terintegrasi dengan bebas biaya pindah koridor dalam 2 jam setelah tap pertama.',
+            time: 'Baru saja',
+            timestamp: Date.now(),
+            isRead: false,
+        },
+    ],
+};
 
-    const [notifications, setNotifications] = useState(() => {
+const ROLE_SUBTITLES = {
+    superadmin: 'Notifikasi Komando Dishub Kota Bandung',
+    operator: 'Notifikasi Operasional Armada & Ritase',
+    petugas: 'Notifikasi Validasi Tiket & Halte',
+    pengemudi: 'Notifikasi Cockpit Dinas & Pembayaran Kabin',
+    penumpang: 'Notifikasi Perjalanan & Tiket Transit',
+};
+
+export default function NotificationDropdown({ role: roleProp }) {
+    const pageProps = usePage()?.props || {};
+    const auth = pageProps.auth || {};
+    const user = auth?.user;
+    const activeRole = roleProp || user?.role || 'penumpang';
+    const storageKey = `lalampah_notifications_${user?.id || 'guest'}_${activeRole}`;
+
+    const [isOpen, setIsOpen] = useState(false);
+    const [filter, setFilter] = useState('ALL'); // 'ALL', 'UNREAD'
+    const dropdownRef = useRef(null);
+
+    const getInitialForRole = (r) => ROLE_DEFAULT_NOTIFICATIONS[r] || ROLE_DEFAULT_NOTIFICATIONS.penumpang;
+
+    const loadNotificationsForKey = (key, r) => {
         if (typeof window !== 'undefined') {
             try {
-                const saved = localStorage.getItem('lalampah_notifications');
+                const saved = localStorage.getItem(key);
                 if (saved) {
                     const parsed = JSON.parse(saved);
                     if (Array.isArray(parsed)) {
-                        // Bersihkan notifikasi dummy lama (notif-1, notif-2, dst)
-                        const cleaned = parsed.filter((item) => item && !String(item.id).startsWith('notif-'));
-                        if (cleaned.length > 0) return cleaned;
+                        return parsed.filter((item) => item && !String(item.id).startsWith('notif-dummy'));
                     }
                 }
             } catch (e) {
-                console.error('Failed to parse lalampah_notifications:', e);
+                console.error('Failed to parse role notifications:', e);
             }
         }
-        return initialItems;
-    });
+        return getInitialForRole(r);
+    };
 
-    const safeNotifications = Array.isArray(notifications) ? notifications : initialItems;
+    const [notifications, setNotifications] = useState(() => loadNotificationsForKey(storageKey, activeRole));
 
-    // Save to localStorage whenever notifications change
+    // Reload notifications when user or activeRole changes
+    useEffect(() => {
+        setNotifications(loadNotificationsForKey(storageKey, activeRole));
+    }, [storageKey, activeRole]);
+
+    const safeNotifications = Array.isArray(notifications) ? notifications : getInitialForRole(activeRole);
+
+    // Save to role-scoped localStorage whenever notifications change
     useEffect(() => {
         if (typeof window !== 'undefined') {
             try {
-                localStorage.setItem('lalampah_notifications', JSON.stringify(safeNotifications));
+                localStorage.setItem(storageKey, JSON.stringify(safeNotifications));
             } catch (e) {
                 console.error(e);
             }
         }
-    }, [safeNotifications]);
+    }, [safeNotifications, storageKey]);
 
     // Close dropdown when clicking outside
     useEffect(() => {
@@ -65,11 +137,14 @@ export default function NotificationDropdown() {
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, []);
 
-    // Listen to custom notification events dispatched from transactions or live polling
+    // Listen to custom notification events dispatched from transactions or live polling, scoped by role
     useEffect(() => {
         const handleCustomNotif = (e) => {
             const detail = e.detail;
             if (!detail) return;
+            if (Array.isArray(detail.roles) && !detail.roles.includes(activeRole)) {
+                return;
+            }
             const newEntry = {
                 id: 'notif-' + Date.now() + '-' + Math.random().toString(36).substring(2, 5),
                 type: detail.type || 'info',
@@ -80,14 +155,14 @@ export default function NotificationDropdown() {
                 isRead: false,
             };
             setNotifications((prev) => {
-                const arr = Array.isArray(prev) ? prev : initialItems;
+                const arr = Array.isArray(prev) ? prev : getInitialForRole(activeRole);
                 return [newEntry, ...arr.slice(0, 19)];
             });
         };
 
         window.addEventListener('lalampah:notification', handleCustomNotif);
         return () => window.removeEventListener('lalampah:notification', handleCustomNotif);
-    }, []);
+    }, [activeRole]);
 
     const unreadCount = safeNotifications.filter((n) => n && !n.isRead).length;
 
@@ -229,17 +304,6 @@ export default function NotificationDropdown() {
                                     Tandai Dibaca
                                 </button>
                             )}
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    setNotifications([]);
-                                    try { localStorage.removeItem('lalampah_notifications'); } catch (_) {}
-                                }}
-                                className="text-[11px] font-semibold text-blue-300 hover:text-rose-300 transition-colors cursor-pointer"
-                                title="Hapus riwayat notifikasi"
-                            >
-                                Bersihkan
-                            </button>
                         </div>
                     </div>
 
@@ -274,7 +338,7 @@ export default function NotificationDropdown() {
                             <button
                                 type="button"
                                 onClick={clearAll}
-                                className="text-[10px] text-slate-400 hover:text-rose-600 font-medium transition-colors cursor-pointer"
+                                className="text-[11px] text-slate-500 hover:text-rose-600 font-semibold transition-colors cursor-pointer"
                             >
                                 Bersihkan
                             </button>
@@ -285,14 +349,16 @@ export default function NotificationDropdown() {
                     <div className="max-h-[340px] overflow-y-auto divide-y divide-slate-100">
                         {filteredNotifications.length === 0 ? (
                             <div className="p-8 text-center space-y-2">
-                                <div className="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto text-xl">
-                                    📭
+                                <div className="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+                                    <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                                    </svg>
                                 </div>
                                 <p className="text-xs font-semibold text-slate-700">Tidak Ada Notifikasi</p>
                                 <p className="text-[11px] text-slate-400">
                                     {filter === 'UNREAD'
                                         ? 'Semua notifikasi operasional telah Anda baca.'
-                                        : 'Belum ada notifikasi baru dari sistem Dishub.'}
+                                        : 'Belum ada notifikasi baru untuk peran Anda.'}
                                 </p>
                             </div>
                         ) : (
@@ -329,7 +395,7 @@ export default function NotificationDropdown() {
                     {/* Footer Info */}
                     <div className="p-2.5 bg-slate-50 border-t border-slate-100 text-center">
                         <span className="text-[10px] text-slate-400 font-medium">
-                            Pusat Komando & Telematika Real-time Dishub Bandung
+                            {ROLE_SUBTITLES[activeRole] || 'Pusat Komando & Telematika Real-time Dishub Bandung'}
                         </span>
                     </div>
                 </div>

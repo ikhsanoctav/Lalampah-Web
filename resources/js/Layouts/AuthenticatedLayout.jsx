@@ -10,10 +10,12 @@ export default function AuthenticatedLayout({
     currentTab = 'overview',
     onTabChange,
     user: userProp,
+    role: roleProp,
     children,
 }) {
     const pageUser = usePage()?.props?.auth?.user;
     const user = userProp || pageUser;
+    const activeRole = roleProp || user?.role || 'penumpang';
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [currentTime, setCurrentTime] = useState('');
 
@@ -86,7 +88,7 @@ export default function AuthenticatedLayout({
         },
     };
 
-    const currentBadge = roleBadges[user?.role] || roleBadges.penumpang;
+    const currentBadge = roleBadges[activeRole] || roleBadges.penumpang;
 
     const initials = (user?.name || 'U')
         .split(' ')
@@ -126,6 +128,7 @@ export default function AuthenticatedLayout({
                             sidebarCollapsed={sidebarCollapsed}
                             onToggleCollapse={toggleSidebarCollapsed}
                             user={user}
+                            role={activeRole}
                             currentBadge={currentBadge}
                             initials={initials}
                             currentTime={currentTime}

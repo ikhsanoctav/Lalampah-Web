@@ -4,12 +4,13 @@ import NotificationDropdown from '@/Components/NotificationDropdown';
 export default function Topbar({
     setSidebarOpen,
     user,
+    role: roleProp,
     currentBadge,
     initials,
     currentTime,
     currentTab = 'overview',
 }) {
-    const role = user?.role || 'penumpang';
+    const role = roleProp || user?.role || 'penumpang';
 
     const roleLabels = {
         superadmin: 'Dishub Bandung',
@@ -25,18 +26,28 @@ export default function Topbar({
         koridor: 'Manajemen Koridor (GIS)',
         halte: 'Editor Halte GIS',
         audit_tiket: 'Audit Tiket QRIS',
+        transaksi_harian: 'Transaksi Harian',
         cms_berita: 'Siaran Berita & Darurat',
         users: 'Manajemen Akun',
         manajemen_bus: 'Inventaris Bus & Supir',
         laporan_ritase: 'Laporan Ritase & BTS',
         scanner: 'Verifikator Tiket Loket',
+        catat_penumpang: 'Catat Penumpang Khusus',
+        laporan_shift: 'Laporan Shift Halte',
         rekap_shift: 'Rekapitulasi Shift',
         driver_cockpit: 'Cockpit Telematika Supir',
+        qris_display: 'Layar QRIS Penumpang',
+        riwayat_tarikan: 'Riwayat Tarikan Bus',
+        panic_sos: 'Protokol Darurat SOS',
         jadwal_tugas: 'Jadwal Penugasan',
+        scan_bus: 'Scan Barcode Bus',
         tiket_aktif: 'Tiket Digital QRIS',
         beli_tiket: 'Beli Tiket Perjalanan',
         riwayat: 'Riwayat Transaksi',
+        riwayat_tiket: 'Riwayat Perjalanan',
+        peta_transit: 'Peta Live Posisi Bus',
         peta_halte: 'Peta Halte & Armada',
+        profil: 'Profil Akun',
     };
 
     const activeTabTitle = tabLabels[currentTab] || (currentTab ? currentTab.replace(/_/g, ' ') : 'Pusat Kendali');
@@ -86,8 +97,8 @@ export default function Topbar({
                     <span>Online</span>
                 </div>
 
-                {/* Notification Dropdown Panel */}
-                <NotificationDropdown />
+                {/* Notification Dropdown Panel (Role-Based) */}
+                <NotificationDropdown role={role} />
 
                 {/* User Profile Dropdown */}
                 <div className="relative">

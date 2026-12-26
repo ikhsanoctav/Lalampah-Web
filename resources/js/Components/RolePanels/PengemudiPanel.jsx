@@ -1,4 +1,5 @@
 import RealTimeTransitMap from '@/Components/RealTimeTransitMap';
+import ConfirmModal from '@/Components/ConfirmModal';
 import { triggerToast } from '@/Components/ToastContainer';
 import { getRouteEndpoints } from '@/Utils/busUtils';
 import { router } from '@inertiajs/react';
@@ -173,6 +174,7 @@ export default function PengemudiPanel({
             window.dispatchEvent(
                 new CustomEvent('lalampah:notification', {
                     detail: {
+                        roles: ['pengemudi'],
                         type: 'tap_in',
                         title: `Pembayaran Masuk (${currentBus.plate_number})`,
                         message: `+${added} Penumpang terbayar via QRIS/Barcode. Muatan terkini: ${currentCount} orang.`,
@@ -251,18 +253,24 @@ export default function PengemudiPanel({
         );
     };
 
+    const [confirmSosOpen, setConfirmSosOpen] = useState(false);
+
     const handleTriggerSos = () => {
         if (!currentBus) return;
-        if (confirm('APAKAH ANDA YAKIN AKAN MENGAKTIFKAN SINYAL PANIC SOS DARURAT?\n\nSinyal alarm audio-visual dan titik koordinat GPS darurat akan segera dikirimkan ke Command Center Dishub Bandung dan aparat kepolisian.')) {
-            router.post(
-                route('web.driver.sos'),
-                {
-                    bus_id: currentBus.id,
-                    reason: 'Kondisi Darurat Lapangan / Gangguan Keamanan',
-                },
-                { preserveScroll: true }
-            );
-        }
+        setConfirmSosOpen(true);
+    };
+
+    const executeTriggerSos = () => {
+        if (!currentBus) return;
+        setConfirmSosOpen(false);
+        router.post(
+            route('web.driver.sos'),
+            {
+                bus_id: currentBus.id,
+                reason: 'Kondisi Darurat Lapangan / Gangguan Keamanan',
+            },
+            { preserveScroll: true }
+        );
     };
 
     // Filter transactions on this bus
@@ -1285,6 +1293,16 @@ export default function PengemudiPanel({
                     </div>
                 </div>
             )}
+
+            <ConfirmModal
+                show={confirmSosOpen}
+                title="Aktifkan Sinyal Panic SOS Darurat?"
+                message="Sinyal alarm darurat dan titik koordinat GPS armada Anda akan segera dikirimkan ke Command Center Dishub Kota Bandung dan operator."
+                confirmLabel="Kirim Sinyal SOS"
+                variant="danger"
+                onConfirm={executeTriggerSos}
+                onCancel={() => setConfirmSosOpen(false)}
+            />
         </div>
     );
 }
